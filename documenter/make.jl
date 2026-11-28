@@ -118,7 +118,7 @@ function navigation(mds)
     end
     pages = Any["Accueil" => "index.md"]
     for l in labels
-        ms = sort(groups[l]; by = m -> (occursin("-sol", basename(m)), basename(m) == "cm.md", m))
+        ms = sort(groups[l]; by = m -> (occursin("-sol", basename(m)), basename(m) == "cm.md", length(m), m))
         titles = [entry(m)[2] for m in ms]
         for (i, m) in enumerate(ms)
             if count(==(titles[i]), titles) > 1
