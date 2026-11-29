@@ -150,7 +150,8 @@ makedocs(;
     format   = Documenter.HTML(;
         prettyurls = false,                    # pages open from a downloaded copy (file://)
         mathengine = Documenter.MathJax3(),    # same engine as the current pandoc site
-        edit_link  = nothing,                  # sources are generated copies
+        repolink   = "https://github.com/pns-mam/mi1",  # GitHub icon (top right) linking to the sources
+        edit_link  = nothing,                  # sources are generated copies, no per-page "Edit on GitHub"
         size_threshold = nothing,
         size_threshold_warn = nothing,
     ),
