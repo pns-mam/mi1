@@ -78,15 +78,52 @@ Montrer que la fonction ci-dessous appartient à $L^1([0,\infty])$ :
 
 $$ f(x) := \frac{1}{x(1 + |\ln x|)^2}\,,\quad x > 0. $$
 
+**Correction.** La fonction $f$ est continue et positive sur $]0,\infty[$, donc mesurable, et il suffit de calculer $\int_0^\infty f$ (théorème de Tonelli, ou changement de variable pour une fonction positive). Sur $]0,1]$, $|\ln x| = -\ln x$ ; le changement de variable $u=-\ln x$ (de $]0,1]$ dans $[0,\infty[$, $\mathrm{d}u = -\mathrm{d}x/x$) donne
+
+$$
+\int_0^1 \frac{\mathrm{d}x}{x(1 - \ln x)^2} = \int_0^\infty \frac{\mathrm{d}u}{(1+u)^2} = 1.
+$$
+
+Sur $[1,\infty[$, $|\ln x| = \ln x$ ; avec $u=\ln x$ ($\mathrm{d}u = \mathrm{d}x/x$),
+
+$$
+\int_1^\infty \frac{\mathrm{d}x}{x(1 + \ln x)^2} = \int_0^\infty \frac{\mathrm{d}u}{(1+u)^2} = 1.
+$$
+
+Donc $\int_0^\infty f = 2 < \infty$ et $f\in L^1([0,\infty])$.
+
+
 ## 3.2
 
 Montrer que la fonction ci-dessous appartient à $L^{3/2}([0,\infty])$ : 
 
 $$ g(x) := \frac{\sin x}{x(1 + x)}\,,\quad x > 0. $$
 
+**Correction.** La fonction $g$ est continue sur $]0,\infty[$, donc mesurable. Comme $|\sin x|\leq x$ pour tout $x> 0$,
+
+$$
+|g(x)| \leq \frac{1}{1+x}, \qquad\text{donc}\qquad |g(x)|^{3/2} \leq \frac{1}{(1+x)^{3/2}}.
+$$
+
+Or $x\mapsto (1+x)^{-3/2}$ est intégrable sur $]0,\infty[$ :
+
+$$
+\int_0^\infty \frac{\mathrm{d}x}{(1+x)^{3/2}} = \Big[-2(1+x)^{-1/2}\Big]_0^\infty = 2.
+$$
+
+Donc $\int_0^\infty |g|^{3/2} \leq 2<\infty$, c'est-à-dire $g\in L^{3/2}([0,\infty])$, avec $\|g\|_{3/2}\leq 2^{2/3}$.
+
+
 ## 3.3
 
 En déduire que $f^{1/3}g$ appartient à $L^1([0,\infty])$.
+
+**Correction.** Prenons les exposants conjugués $p=3$ et $q=3/2$ ($\frac13+\frac23=1$). On a $|f^{1/3}|^3 = f\in L^1$ par 3.1, donc $f^{1/3}\in L^3([0,\infty])$, avec $\|f^{1/3}\|_3 = \|f\|_1^{1/3} = 2^{1/3}$. Par ailleurs $g\in L^{3/2}$ par 3.2. L'inégalité de Hölder donne alors $f^{1/3}g\in L^1([0,\infty])$ et
+
+$$
+\int_0^\infty |f^{1/3}g| \leq \|f^{1/3}\|_3\,\|g\|_{3/2} \leq 2^{1/3}\cdot 2^{2/3} = 2.
+$$
+
 
 # Exercice 4 (5 points)
 
@@ -98,6 +135,15 @@ $$ \int_{\mathbf{R}} \sum_{n=0}^\infty |f_n(x)|\,\mathrm{d}x = \sum_{n=0}^\infty
 
 **Indication.** Considérer la suite d'applications $(\sum_{n=0}^N |f_n|)_N$ définie par les sommes partielles.
 
+**Correction.** Pour $N\in\mathbf{N}$ on pose $S_N = \sum_{n=0}^N |f_n|$. Chaque $S_N$ est mesurable et positive, la suite $(S_N)_N$ est croissante (on ajoute des termes positifs) et converge simplement, en tout $x\in\mathbf{R}$, vers $S(x) = \sum_{n=0}^\infty |f_n(x)|\in[0,+\infty]$. Par le théorème de convergence monotone,
+
+$$
+\lim_{N\to\infty} \int_{\mathbf{R}} S_N(x)\,\mathrm{d}x = \int_{\mathbf{R}} S(x)\,\mathrm{d}x.
+$$
+
+Par linéarité de l'intégrale, $\int_{\mathbf{R}} S_N = \sum_{n=0}^N \int_{\mathbf{R}} |f_n|$, dont la limite quand $N\to\infty$ est $\sum_{n=0}^\infty \int_{\mathbf{R}} |f_n|$ (somme d'une série à termes positifs, éventuellement égale à $+\infty$). D'où l'égalité dans $[0,+\infty]$.
+
+
 ## 4.2
 
 À l'aide du théorème de convergence dominée, en déduire que, sous l'hypothèse
@@ -108,9 +154,33 @@ on a
 
 $$ \int_{\mathbf{R}} \sum_{n=0}^\infty f_n(x)\,\mathrm{d}x = \sum_{n=0}^\infty \int_{\mathbf{R}} f_n(x)\,\mathrm{d}x. $$
 
+**Correction.** Avec les notations de 4.1, l'hypothèse et 4.1 donnent $\int_{\mathbf{R}} S = \sum_{n} \int_{\mathbf{R}} |f_n| < \infty$. Donc $S\in L^1(\mathbf{R})$, et en particulier $S(x)<\infty$ pour presque tout $x$ : pour presque tout $x$, la série $\sum_n f_n(x)$ converge absolument, donc converge, et on note $f(x)$ sa somme. Chaque $f_n$ est intégrable, car $\int_{\mathbf{R}} |f_n| \leq \sum_k \int_{\mathbf{R}} |f_k| <\infty$.
+
+Soit $F_N = \sum_{n=0}^N f_n$. Alors $F_N\to f$ presque partout, et pour tout $N$, $|F_N|\leq S_N\leq S$ avec $S\in L^1(\mathbf{R})$. Par le théorème de convergence dominée,
+
+$$
+\lim_{N\to\infty} \int_{\mathbf{R}} F_N = \int_{\mathbf{R}} f = \int_{\mathbf{R}} \sum_{n=0}^\infty f_n(x)\,\mathrm{d}x.
+$$
+
+Or $\int_{\mathbf{R}} F_N = \sum_{n=0}^N \int_{\mathbf{R}} f_n$, qui converge (absolument, car $|\int f_n|\leq \int |f_n|$) vers $\sum_{n=0}^\infty \int_{\mathbf{R}} f_n$. D'où l'égalité.
+
+
 ## 4.3
 
 Déterminer
 
 $$ \int_{\mathbf{R}} \sum_{n=0}^\infty \frac{1}{1 + (n+1)^4 x^2}\,\mathrm{d}x. $$
+
+**Correction.** Soit $f_n(x) = \dfrac{1}{1+(n+1)^4x^2}$, continue et positive. Avec le changement de variable $u=(n+1)^2x$,
+
+$$
+\int_{\mathbf{R}} f_n(x)\,\mathrm{d}x = \frac{1}{(n+1)^2}\int_{\mathbf{R}} \frac{\mathrm{d}u}{1+u^2} = \frac{\pi}{(n+1)^2}.
+$$
+
+Comme $f_n=|f_n|$ et $\sum_{n=0}^\infty \frac{\pi}{(n+1)^2} = \pi\sum_{k=1}^\infty \frac{1}{k^2} = \frac{\pi^3}{6} <\infty$, l'hypothèse de 4.2 est satisfaite, et
+
+$$
+\int_{\mathbf{R}} \sum_{n=0}^\infty \frac{1}{1 + (n+1)^4 x^2}\,\mathrm{d}x = \sum_{n=0}^\infty \frac{\pi}{(n+1)^2} = \frac{\pi^3}{6}.
+$$
+
 
