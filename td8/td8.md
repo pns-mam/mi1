@@ -42,7 +42,7 @@ $$ f(x) := e^{-a|x|},\quad x \in \mathbf{R} \quad (a > 0) $$
 ### 3.1
 Soit $f \in L^1(\mathbf{R})$, et soient $a$ et $b$ deux réels, $a \neq 0$. On pose $g(x) := f(ax+b)$, montrer que
 
-$$ \widehat{g}(\xi) = \frac{e^{2i\pi b/a}}{|a|}\widehat{f}(\xi/a). $$
+$$ \widehat{g}(\xi) = \frac{e^{2i\pi \xi b/a}}{|a|}\widehat{f}(\xi/a). $$
 
 ### 3.2
 Soit $\Lambda$ la fonction triangle,
