@@ -32,6 +32,7 @@
 [TD 8 - Transformée de Fourier](td8/td8.md)
 
 [TD 9 - Convolution](td9/td9.md)
+([corrigé](td9/td9-corr.pdf))
 
 [TD 10 - Équation de la chaleur](td10/td10.md)
 
